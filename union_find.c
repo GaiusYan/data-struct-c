@@ -102,3 +102,19 @@ void unir(Partition p, int x, int y) {
     modifier(p -> taille_arbre, chef_x, chef_x + chef_y);
     p -> nombre_ensembles--;
 }
+
+
+
+int composante_connexe(Liste l, type_base sommets) {
+    Partition partition = initialiser_partition(sommets);
+    size_t nombre_partition = 0;
+
+    for (int i = 0; i < longueur(l); i += 2) {
+        unir(partition, element(l, i), element(l, i + 1));
+    }
+
+    nombre_partition = partition -> nombre_ensembles;
+    liberer_partition(partition);
+
+    return (int)nombre_partition;
+}

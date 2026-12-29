@@ -133,5 +133,23 @@ int main(){
 	unir(partition, 1,0);
 	assert(trouver(partition,0) == trouver(partition,1));
 	assert(partition -> nombre_ensembles == 3);
+
+	//[4,0,2,1,2,4,1,5,3,6,1,0,0,2]
+
+	Liste liste_partition = liste_vide();
+	ajouter_en_fin(liste_partition,4);
+	ajouter_en_fin(liste_partition,0);
+	ajouter_en_fin(liste_partition,2);
+	ajouter_en_fin(liste_partition,1);
+	ajouter_en_fin(liste_partition,2);
+	ajouter_en_fin(liste_partition,4);
+	ajouter_en_fin(liste_partition,1);
+	ajouter_en_fin(liste_partition,5);
+	ajouter_en_fin(liste_partition,3);
+	ajouter_en_fin(liste_partition,6);
+	ajouter_en_fin(liste_partition,1);
+	ajouter_en_fin(liste_partition,0);
+	ajouter_en_fin(liste_partition,0);
+	ajouter_en_fin(liste_partition,2);
 	return EXIT_SUCCESS;
 }
