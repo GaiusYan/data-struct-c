@@ -8,6 +8,8 @@
 #include "liste_chainee.c"
 #include "ensemble.h"
 #include "ensemble.c"
+#include "union_find.h"
+#include "union_find.c"
 
 
 void test_nombre_amoureux(size_t (*votre_fonction) (Liste), size_t taille ){
@@ -123,5 +125,13 @@ int main(){
 
 	test_nombre_amoureux(liste_amoureux,1000);
 	//test_nombre_amoureux(liste_amoureux_sans_ensemble,1000);
+
+
+	Partition partition = initialiser_partition(4);
+	assert(partition -> nombre_ensembles == 4);
+	assert(trouver(partition,2)== 2);
+	unir(partition, 1,0);
+	assert(trouver(partition,0) == trouver(partition,1));
+	assert(partition -> nombre_ensembles == 3);
 	return EXIT_SUCCESS;
 }

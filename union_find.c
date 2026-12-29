@@ -76,6 +76,12 @@ bool meme_ensemble(Partition p, int x, int y) {
 }
 
 
+size_t taille(Partition p, size_t x) {
+    size_t racine = trouver(p,x);
+    return element(p -> taille_arbre, (type_base) racine);
+}
+
+
 void unir(Partition p, int x, int y) {
 
     int chef_x = trouver(p,x);
@@ -85,7 +91,14 @@ void unir(Partition p, int x, int y) {
         return;
     }
 
+    size_t taille_x = element(p -> taille_arbre, chef_x);
+    size_t taille_y = element(p -> taille_arbre, chef_y);
 
-
-
+    if (taille_x > taille_y) {
+        modifier(p -> parent, chef_y, chef_x);
+    }else {
+        modifier(p -> parent, chef_x, chef_y);
+    }
+    modifier(p -> taille_arbre, chef_x, chef_x + chef_y);
+    p -> nombre_ensembles--;
 }
