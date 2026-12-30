@@ -151,5 +151,8 @@ int main(){
 	ajouter_en_fin(liste_partition,0);
 	ajouter_en_fin(liste_partition,0);
 	ajouter_en_fin(liste_partition,2);
+	int nombre_composant = composante_connexe(liste_partition, 7);
+	assert(nombre_composant == 2);
+
 	return EXIT_SUCCESS;
 }

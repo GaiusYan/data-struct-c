@@ -75,13 +75,6 @@ bool meme_ensemble(Partition p, int x, int y) {
     return false;
 }
 
-
-size_t taille(Partition p, size_t x) {
-    size_t racine = trouver(p,x);
-    return element(p -> taille_arbre, (type_base) racine);
-}
-
-
 void unir(Partition p, int x, int y) {
 
     int chef_x = trouver(p,x);
