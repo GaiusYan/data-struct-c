@@ -19,7 +19,7 @@
  * @param nombre_aretes la moitié de la taille de la liste tirée aléatoirement 
  * (ça correspond aux nombre d'arêtes)
  */
-void test_nombre_composantes(size_t (*votre_fonction) (Liste, size_t), size_t nombre_aretes ){
+void test_nombre_composantes(size_t (*votre_fonction)(Liste, size_t), size_t nombre_aretes) {
 
 	assert(nombre_aretes >= 1);
 	

@@ -10,6 +10,7 @@
 #include "ensemble.c"
 #include "union_find.h"
 #include "union_find.c"
+#include "verification_fonctions_union_find.c"
 
 
 void test_nombre_amoureux(size_t (*votre_fonction) (Liste), size_t taille ){
@@ -151,8 +152,13 @@ int main(){
 	ajouter_en_fin(liste_partition,0);
 	ajouter_en_fin(liste_partition,0);
 	ajouter_en_fin(liste_partition,2);
-	int nombre_composant = composante_connexe(liste_partition, 7);
+	size_t nombre_composant = composante_connexe(liste_partition, 7);
 	assert(nombre_composant == 2);
+	test_nombre_composantes(composante_connexe,1000);
 
+	size_t position_cycle = detection_cycle(liste_partition,7);
+	//printf("%d",position_cycle);
+	assert(position_cycle == 5);
+	test_apparition_premier_cycle(detection_cycle, 1000);
 	return EXIT_SUCCESS;
 }

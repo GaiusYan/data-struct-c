@@ -17,7 +17,6 @@ Partition initialiser_partition(size_t nombre_elements) {
         ajouter_en_fin(p -> parent, i);
         ajouter_en_fin(p -> taille_arbre, 1);
     }
-
     return p;
 }
 
@@ -98,7 +97,7 @@ void unir(Partition p, int x, int y) {
 
 
 
-int composante_connexe(Liste l, type_base sommets) {
+size_t composante_connexe(Liste l, size_t sommets) {
     Partition partition = initialiser_partition(sommets);
     size_t nombre_partition = 0;
 
@@ -109,5 +108,23 @@ int composante_connexe(Liste l, type_base sommets) {
     nombre_partition = partition -> nombre_ensembles;
     liberer_partition(partition);
 
-    return (int)nombre_partition;
+    return nombre_partition;
+}
+
+
+int detection_cycle(Liste l ,size_t sommets) {
+    Partition partition = initialiser_partition(sommets);
+    for (int i = 0; i < longueur(l); i += 2) {
+
+        size_t racine_x = trouver(partition, element(l ,i));
+        size_t racine_y = trouver(partition, element(l ,i + 1));
+
+        if (racine_x == racine_y) {
+            liberer_partition(partition);
+            return i / 2;
+        }
+        unir(partition, element(l, i), element(l , i + 1));
+    }
+    liberer_partition(partition);
+    return -1;
 }
